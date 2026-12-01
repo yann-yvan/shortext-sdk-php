@@ -41,13 +41,10 @@ class Inbound extends ApiResource
      * @param 'sync'|'async'|null $replyMode defaults to the endpoint setting
      * @return resource { status, message, replies }
      */
-    public function send(string $endpointId, Contact|string|array $contact, string $messageId, Message|string $text, array $metadata = [], ?string $replyMode = null): Resource
+    public function send(string $endpointId, Contact|string|array $contact, string $messageId, Message $messagePayload, array $metadata = [], ?string $replyMode = null): Resource
     {
-        if ($text instanceof Message) {
-            $message = $text->toArray();
-        } else {
-            $message = ['id' => $messageId, 'type' => 'text', 'content' => ['text' => $text]];
-        }
+        $message = $messagePayload->toArray();
+        $message['id'] = $messageId;
 
         if ($metadata !== []) {
             $message['metadata'] = $metadata;
