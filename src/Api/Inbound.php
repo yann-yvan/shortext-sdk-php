@@ -34,11 +34,11 @@ class Inbound extends ApiResource
     public const STATUS_DUPLICATE = 'duplicate';
 
     /**
-     * @param string $endpointId Shortext endpoint id (ste_...)
-     * @param Contact|string|array $contact your own user id, unique within your company
-     * @param string $messageId your own message id, used for idempotency
-     * @param array<string, mixed> $metadata free context stored with the message (page, cart...)
-     * @param 'sync'|'async'|null $replyMode defaults to the endpoint setting
+     * @param  string  $endpointId  Shortext endpoint id (ste_...)
+     * @param  Contact|string|array  $contact  your own user id, unique within your company
+     * @param  string  $messageId  your own message id, used for idempotency
+     * @param  array<string, mixed>  $metadata  free context stored with the message (page, cart...)
+     * @param  'sync'|'async'|null  $replyMode  defaults to the endpoint setting
      * @return resource { status, message, replies }
      */
     public function send(string $endpointId, Contact|string|array $contact, string $messageId, Message $messagePayload, array $metadata = [], ?string $replyMode = null): Resource
@@ -51,12 +51,12 @@ class Inbound extends ApiResource
         }
 
         $response = $this->http->request('POST', '/v1.0/messages/inbound', json: array_filter([
-            'channel'    => 'shortext',
-            'to'         => $endpointId,
-            'contact'    => Contact::from($contact)->toArray(),
-            'message'    => $message,
+            'channel' => 'shortext',
+            'to' => $endpointId,
+            'contact' => Contact::from($contact)->toArray(),
+            'message' => $message,
             'reply_mode' => $replyMode,
-        ], static fn($value) => $value !== null))->throw();
+        ], static fn ($value) => $value !== null))->throw();
 
         return $this->item($response);
     }
